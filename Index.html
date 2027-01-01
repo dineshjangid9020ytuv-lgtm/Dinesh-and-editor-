@@ -1,7 +1,4 @@
-Save this as `index.html`. It is a self-contained responsive site with editable demo details, demo-only imagery and copy, working navigation, sliders, carousel, FAQs, and form validation. The booking form explicitly does **not** claim to book an appointment unless a real backend is configured.
-
-```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -581,65 +578,23 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
       pointer-events: none;
     }
 
-    .hero-photo {
-      position: relative;
+    .hero-panel {
+      display: grid;
       min-height: 590px;
-      margin: 0;
-      overflow: hidden;
+      padding: 28px 28px 72px;
+      place-items: center;
       border-radius: 46% 46% 3px 3px;
       background: linear-gradient(145deg, #27231a, #0d0d0c);
     }
 
-    .hero-photo::after {
-      position: absolute;
-      inset: 35% 0 0;
-      background: linear-gradient(180deg, transparent, rgba(5, 5, 5, .83));
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-photo img {
-      width: 100%;
-      height: 590px;
-      object-fit: cover;
-      object-position: center 36%;
-      filter: saturate(.82) contrast(1.02);
-    }
-
-    .hero-photo-caption {
-      position: absolute;
-      z-index: 2;
-      right: 27px;
-      bottom: 23px;
-      left: 27px;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .hero-photo-caption strong {
-      display: block;
+    .hero-panel-title {
+      max-width: 11ch;
+      margin: 0;
       color: var(--ivory);
       font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 400;
-      line-height: 1;
-    }
-
-    .hero-photo-caption span {
-      display: block;
-      margin-top: 7px;
-      color: rgba(245, 240, 232, .75);
-      font-size: 8px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .hero-photo-caption .caption-index {
-      color: var(--gold-light);
-      font-family: var(--serif);
-      font-size: 24px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      text-align: center;
     }
 
     .hero-note {
@@ -2371,9 +2326,7 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
         gap: 45px;
       }
 
-      .hero-photo,
-      .hero-photo img {
-        height: 520px;
+      .hero-panel {
         min-height: 520px;
       }
 
@@ -2448,10 +2401,8 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
         padding-left: 12px;
       }
 
-      .hero-photo,
-      .hero-photo img {
-        height: min(116vw, 540px);
-        min-height: 405px;
+      .hero-panel {
+        min-height: clamp(405px, 116vw, 540px);
       }
 
       .hero-note {
@@ -2648,10 +2599,12 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
         font-size: 9px;
       }
 
-      .hero-photo,
-      .hero-photo img {
-        height: 410px;
+      .hero-panel {
         min-height: 410px;
+      }
+
+      .hero-panel-title {
+        font-size: clamp(28px, 8vw, 34px);
       }
 
       .hero-note {
@@ -2662,11 +2615,6 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
 
       .hero-note strong {
         font-size: 19px;
-      }
-
-      .hero-photo-caption {
-        right: 16px;
-        left: 16px;
       }
 
       .stats-grid {
@@ -2944,21 +2892,9 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
         </div>
 
         <div class="hero-visual">
-          <figure class="hero-photo">
-            <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;crop=faces&amp;w=1200&amp;q=88"
-              alt="Illustrative portrait of a smiling woman, used as demo brand photography."
-              width="1200"
-              height="1500"
-              fetchpriority="high">
-            <figcaption class="hero-photo-caption">
-              <div>
-                <strong>A more considered kind of care.</strong>
-                <span>Illustrative demo photography</span>
-              </div>
-              <span class="caption-index" aria-hidden="true">01</span>
-            </figcaption>
-          </figure>
+          <div class="hero-panel">
+            <p class="hero-panel-title">A more considered kind of care.</p>
+          </div>
           <div class="hero-note">
             <span class="hero-note-label">The Éclat approach</span>
             <strong>Thoughtful care.<br>Beautifully personal.</strong>
@@ -4274,6 +4210,3 @@ Save this as `index.html`. It is a self-contained responsive site with editable 
   </script>
 </body>
 </html>
-```
-
-To launch with real clinic details, update `SITE_CONFIG`, replace the demo images and copy with clinic-approved material, and configure `bookingEndpoint` with a secure appointment service.
